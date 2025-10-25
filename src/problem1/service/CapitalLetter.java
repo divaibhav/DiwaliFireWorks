@@ -6,18 +6,20 @@ public class CapitalLetter {
         char temp;
         char capitalLetter = '\u0000';
         int count = 0;
-        for (int i = 0; i < input.length(); i++) {
-            temp = input.charAt(i);
-            if(Character.isAlphabetic(temp) && Character.isUpperCase(temp)){
-                capitalLetter = temp;
-                count++;
-                if(response == null){
-                    response = "" + capitalLetter;
+        if(input != null) {
+            for (int i = 0; i < input.length(); i++) {
+                temp = input.charAt(i);
+                if (Character.isAlphabetic(temp) && Character.isUpperCase(temp)) {
+                    capitalLetter = temp;
+                    count++;
+                    if (response == null) {
+                        response = "" + capitalLetter;
+                    }
                 }
             }
-        }
-        if(count > 1 ){
-            response = response.concat("" + capitalLetter);
+            if (count > 1) {
+                response = response.concat("" + capitalLetter);
+            }
         }
 
         return response;
